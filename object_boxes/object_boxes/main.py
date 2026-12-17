@@ -43,7 +43,11 @@ class ThresholdBody(BaseModel):
 
 class ObjectBoxes(ReachyMiniApp):
     custom_app_url: str | None = "http://0.0.0.0:8042"
-    request_media_backend: str | None = None  # we need the camera
+    # The robot camera goes through the SDK media manager. The dev-only frame
+    # sources read frames themselves, so skip the SDK's media setup for them.
+    request_media_backend: str | None = (
+        None if os.environ.get("OBJECT_BOXES_SOURCE", "robot") == "robot" else "no_media"
+    )
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

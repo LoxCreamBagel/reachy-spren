@@ -35,3 +35,9 @@ The official guide says **the simulator can't test camera features** (platform t
    Answer:
 5. **Sim visibility:** can you view the MuJoCo window on your own machine, or should I rely on the browser view only?
    Answer:
+
+## Decisions (answered in chat)
+1. Display: web page. 2. Detector: RT-DETR (`PekingU/rtdetr_r18vd`, Apache-2.0). 3. Local-only, maybe Hugging Face later. 4. Boxes only, robot never moves. 5. User views the sim on their own machine.
+
+## Status
+Built and verified against the simulator (see agents.local.md). Known limits: ~4 s/frame on this 4-core CPU; the model mislabels sim objects (duck -> banana, croissant often missed).
