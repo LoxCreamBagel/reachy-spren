@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Object Boxes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Object Boxes</h1>
+    <span id="status" class="pill">connecting…</span>
+  </header>
+
+  <main>
+    <section class="view">
+      <img id="stream" alt="Reachy Mini camera with detected objects boxed" hidden>
+      <p id="placeholder">Waiting for the first frame…</p>
+    </section>
+
+    <aside>
+      <label class="slider">
+        Confidence threshold: <strong id="thr-value">–</strong>
+        <input id="thr" type="range" min="0.05" max="0.95" step="0.05" disabled>
+      </label>
+      <h2>Detected <span id="count"></span></h2>
+      <ul id="list"></ul>
+      <p id="fps"></p>
+    </aside>
+  </main>
+  <script src="/static/main.js"></script>
+</body>
+</html>
